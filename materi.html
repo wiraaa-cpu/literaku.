@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Materi Pembelajaran — Literaku</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #f5f7fb;
+      --bg-surface: #ffffff;
+      --bg-subtle: #edf2f9;
+      --text-primary: #141c2b;
+      --text-secondary: #53627a;
+      --accent-blue: #2563eb;
+      --accent-blue-soft: #e8f0fe;
+      --accent-blue-hover: #1d4ed8;
+      --accent-green: #059669;
+      --accent-green-soft: #ecfdf5;
+      --accent-amber: #d97706;
+      --accent-amber-soft: #fffbeb;
+      --accent-red: #dc2626;
+      --accent-red-soft: #fef2f2;
+      --border-light: rgba(20, 28, 43, 0.08);
+      --shadow-sm: 0 2px 10px rgba(20, 28, 43, 0.04);
+      --shadow-md: 0 12px 32px rgba(37, 99, 235, 0.08);
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-pill: 999px;
+      --transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Navigation */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(245, 247, 251, 0.86);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .nav-container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-dot {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+      display: grid;
+      place-items: center;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.95rem;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+      background: rgba(20, 28, 43, 0.05);
+    }
+
+    .nav-links a.active {
+      color: var(--accent-blue);
+      background: var(--accent-blue-soft);
+      font-weight: 600;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 6px 10px;
+      cursor: pointer;
+      color: var(--text-primary);
+      font-size: 1.1rem;
+    }
+
+    /* Reading Progress Bar */
+    .progress-track {
+      position: sticky;
+      top: 61px;
+      z-index: 99;
+      width: 100%;
+      height: 3px;
+      background: rgba(37, 99, 235, 0.08);
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #3b82f6, #1d4ed8);
+      transition: width 0.1s linear;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Page Hero */
+    .page-hero {
+      padding: 60px 0 32px;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-blue-soft);
+      color: var(--accent-blue);
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .page-hero h1 {
+      font-size: clamp(2rem, 4vw, 2.85rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+
+    .page-hero h1 span {
+      color: var(--accent-blue);
+    }
+
+    .page-hero p {
+      color: var(--text-secondary);
+      font-size: 1.04rem;
+      max-width: 620px;
+      margin: 0 auto 24px;
+    }
+
+    /* Quick Jump Pills */
+    .jump-nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .jump-pill {
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+
+    .jump-pill:hover {
+      color: var(--accent-blue);
+      border-color: rgba(37, 99, 235, 0.3);
+      transform: translateY(-2px);
+    }
+
+    /* Module Card */
+    .module-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 28px;
+      scroll-margin-top: 90px;
+      transition: var(--transition);
+    }
+
+    .module-card:hover {
+      box-shadow: var(--shadow-md);
+      border-color: rgba(37, 99, 235, 0.16);
+    }
+
+    .module-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .module-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-blue);
+      background: var(--accent-blue-soft);
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 10px;
+    }
+
+    .module-card h2 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+
+    .read-time {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--bg-subtle);
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+    }
+
+    .module-summary {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      margin-bottom: 24px;
+      line-height: 1.7;
+    }
+
+    /* Key Points Grid */
+    .points-list {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .point-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: var(--bg-page);
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-light);
+      font-size: 0.95rem;
+      color: var(--text-primary);
+    }
+
+    .point-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent-blue-soft);
+      color: var(--accent-blue);
+      display: grid;
+      place-items: center;
+      font-size: 0.78rem;
+      font-weight: 800;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* Rule Box */
+    .rule-box {
+      background: var(--accent-green-soft);
+      border-left: 4px solid var(--accent-green);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      padding: 14px 18px;
+      margin-bottom: 22px;
+      font-size: 0.94rem;
+      color: #065f46;
+    }
+
+    .rule-box strong {
+      color: #064e3b;
+    }
+
+    /* Prompt Example Box */
+    .prompt-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      position: relative;
+    }
+
+    .prompt-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      gap: 12px;
+    }
+
+    .prompt-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #93c5fd;
+    }
+
+    .copy-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: var(--radius-pill);
+      padding: 5px 12px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      font-family: inherit;
+    }
+
+    .copy-btn:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .prompt-text {
+      font-size: 0.93rem;
+      line-height: 1.6;
+      font-style: italic;
+      color: #f1f5f9;
+    }
+
+    /* Trap Badges */
+    .traps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .trap-card {
+      background: var(--accent-red-soft);
+      border: 1px solid rgba(220, 38, 38, 0.15);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .trap-card h3 {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #991b1b;
+      margin-bottom: 6px;
+    }
+
+    .trap-card p {
+      font-size: 0.88rem;
+      color: #7f1d1d;
+      line-height: 1.5;
+    }
+
+    /* Interactive Checklist */
+    .checklist-box {
+      background: var(--accent-amber-soft);
+      border: 1px solid rgba(217, 119, 6, 0.22);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-bottom: 22px;
+    }
+
+    .checklist-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #92400e;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .check-status {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #b45309;
+      background: rgba(217, 119, 6, 0.14);
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      background: #ffffff;
+      border-radius: 12px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      border: 1px solid rgba(217, 119, 6, 0.14);
+      transition: var(--transition);
+      font-size: 0.92rem;
+      color: var(--text-primary);
+    }
+
+    .check-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .check-item:hover {
+      border-color: rgba(217, 119, 6, 0.4);
+    }
+
+    .check-item input {
+      margin-top: 4px;
+      width: 17px;
+      height: 17px;
+      accent-color: var(--accent-blue);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .check-item.checked span {
+      text-decoration: line-through;
+      color: var(--text-secondary);
+    }
+
+    /* Callout Quiz */
+    .callout {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 40px 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      box-shadow: 0 14px 36px rgba(37, 99, 235, 0.25);
+      margin: 40px 0 56px;
+    }
+
+    .callout h2 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .callout p {
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 0.96rem;
+      max-width: 520px;
+    }
+
+    .btn-white {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 26px;
+      border-radius: var(--radius-pill);
+      background: #ffffff;
+      color: var(--accent-blue);
+      font-size: 0.96rem;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: var(--transition);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    }
+
+    .btn-white:hover {
+      transform: translateY(-2px);
+      background: #f8fafc;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-light);
+      padding: 28px 24px;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 780px) {
+      .traps-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .callout {
+        flex-direction: column;
+        text-align: center;
+        padding: 32px 24px;
+      }
+
+      .module-card {
+        padding: 26px 20px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--bg-surface);
+        flex-direction: column;
+        padding: 16px 24px 20px;
+        border-bottom: 1px solid var(--border-light);
+        box-shadow: var(--shadow-md);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links a {
+        width: 100%;
+        text-align: center;
+      }
+
+      .page-hero {
+        padding: 44px 0 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigasi Utama -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="brand">
+        <span class="brand-dot">L</span>
+        <span>Literaku</span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Buka menu">☰</button>
+
+      <nav>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="tentang.html">Tentang Kami</a></li>
+          <li><a href="materi.html" class="active">Materi Pembelajaran</a></li>
+          <li><a href="kuis.html">Kuis</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Indikator Progres Baca -->
+  <div class="progress-track">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="page-hero">
+      <div class="badge">Materi Pembelajaran • Literasi AI</div>
+      <h1>Kapan Pakai <span>AI</span>, Kapan Mikir Sendiri?</h1>
+      <p>
+        Tiga modul singkat yang ringan dan langsung bisa kamu praktikkan saat mengerjakan tugas, menulis esai, atau bikin konten.
+      </p>
+
+      <div class="jump-nav">
+        <a href="#kapan-pakai" class="jump-pill">01. Kapan Pakai AI</a>
+        <a href="#kapan-mikir-sendiri" class="jump-pill">02. Kapan Mikir Sendiri</a>
+        <a href="#jebakan-checklist" class="jump-pill">03. Jebakan &amp; Cek 30 Detik</a>
+      </div>
+    </section>
+
+    <!-- Modul 1 -->
+    <article class="module-card" id="kapan-pakai">
+      <div class="module-header">
+        <div>
+          <span class="module-tag">Materi 01</span>
+          <h2>Kapan Pakai AI (Asisten, Bukan Pilot)</h2>
+        </div>
+        <span class="read-time">± 1,5 menit baca</span>
+      </div>
+
+      <p class="module-summary">
+        Gunakan AI sebagai akselerator awal untuk mempercepat kerja mekanis dan membuka sudut pandang baru—bukan untuk mengambil alih seluruh proses berpikirmu.
+      </p>
+
+      <div class="points-list">
+        <div class="point-item">
+          <span class="point-icon">✓</span>
+          <span>Cocok untuk memecah topik luas menjadi poin-poin <em>outline</em> atau kerangka awal.</span>
+        </div>
+        <div class="point-item">
+          <span class="point-icon">✓</span>
+          <span>Membantu membandingkan opsi diksi, merapikan tata bahasa, atau menerjemahkan istilah teknis.</span>
+        </div>
+        <div class="point-item">
+          <span class="point-icon">✓</span>
+          <span>Bisa dipakai untuk mencari analogi sederhana supaya konsep yang rumit lebih cepat dipahami.</span>
+        </div>
+      </div>
+
+      <div class="rule-box">
+        <strong>Aturan main:</strong> AI membantu kamu <em>start</em> dari garis yang lebih jelas, bukan menggantikan keputusan akhir.
+      </div>
+
+      <div class="prompt-box">
+        <div class="prompt-top">
+          <span class="prompt-label">Contoh Prompt Sehat</span>
+          <button class="copy-btn" onclick="copyPrompt(this)">Salin Prompt</button>
+        </div>
+        <p class="prompt-text">"Bantu beri 3 sudut pandang berbeda untuk esai singkat tentang kelelahan digital, tanpa menulis paragraf akhirnya."</p>
+      </div>
+    </article>
+
+    <!-- Modul 2 -->
+    <article class="module-card" id="kapan-mikir-sendiri">
+      <div class="module-header">
+        <div>
+          <span class="module-tag">Materi 02</span>
+          <h2>Kapan Mikir Sendiri (Bagian yang Nggak Bisa Ditawar)</h2>
+        </div>
+        <span class="read-time">± 1,5 menit baca</span>
+      </div>
+
+      <p class="module-summary">
+        Bagian bernilai tinggi yang menentukan kredibilitas dan suara pribadimu—seperti pengalaman hidup, sikap etis, verifikasi fakta, dan argumen inti—wajib datang dari kepalamu sendiri.
+      </p>
+
+      <div class="points-list">
+        <div class="point-item">
+          <span class="point-icon">✓</span>
+          <span><strong>Refleksi &amp; empati:</strong> pengalaman nyata dan rasa dari kejadian hidup tidak bisa dipalsukan oleh mesin.</span>
+        </div>
+        <div class="point-item">
+          <span class="point-icon">✓</span>
+          <span><strong>Verifikasi sumber:</strong> cek ulang fakta, data, dan kutipan agar tidak terjadi kesalahan berantai.</span>
+        </div>
+        <div class="point-item">
+          <span class="point-icon">✓</span>
+          <span><strong>Argumentasi inti:</strong> melatihmu tetap siap menjelaskan isi tulisan saat ditanya balik oleh dosen atau teman.</span>
+        </div>
+      </div>
+
+      <div class="rule-box">
+        <strong>Aturan main:</strong> Kalau kamu nggak bisa menjelaskan ulang kalimat itu tanpa melihat layar AI, berarti bagian itu belum layak kamu klaim sebagai milikmu.
+      </div>
+
+      <div class="prompt-box">
+        <div class="prompt-top">
+          <span class="prompt-label">Contoh Prompt Sehat</span>
+          <button class="copy-btn" onclick="copyPrompt(this)">Salin Prompt</button>
+        </div>
+        <p class="prompt-text">"Jangan tulis ulang refleksiku; cukup tandai bagian mana yang argumennya masih lompat atau kurang jelas."</p>
+      </div>
+    </article>
+
+    <!-- Modul 3 -->
+    <article class="module-card" id="jebakan-checklist">
+      <div class="module-header">
+        <div>
+          <span class="module-tag">Materi 03</span>
+          <h2>Jebakan Klasik &amp; Checklist 30 Detik</h2>
+        </div>
+        <span class="read-time">± 2 menit baca</span>
+      </div>
+
+      <p class="module-summary">
+        Sebelum menganggap jawaban AI sudah pasti benar, kenali tiga jebakan klasik yang paling sering bikin pelajar dan mahasiswa terjebak.
+      </p>
+
+      <div class="traps-grid">
+        <div class="trap-card">
+          <h3>1. Halusinasi</h3>
+          <p>Jawaban terdengar sangat rapi dan meyakinkan, tetapi fakta, angka, atau kutipannya ternyata keliru.</p>
+        </div>
+        <div class="trap-card">
+          <h3>2. Bias Validasi</h3>
+          <p>AI sering cenderung menyetujui sudut pandang awal di prompt-mu alih-alih mengujinya secara kritis.</p>
+        </div>
+        <div class="trap-card">
+          <h3>3. Suara Generik</h3>
+          <p>Gaya bahasa yang terlalu seragam sehingga tulisanmu terdengar seperti "template semua orang".</p>
+        </div>
+      </div>
+
+      <!-- Checklist Interaktif -->
+      <div class="checklist-box">
+        <div class="checklist-title">
+          <span>Checklist 30 Detik Sebelum Submit / Publish</span>
+          <span class="check-status" id="checkStatus">0 / 3 selesai</span>
+        </div>
+
+        <label class="check-item">
+          <input type="checkbox" onchange="updateChecklist(this)">
+          <span><strong>Tujuan:</strong> Apakah tugas ini mengukur proses belajarku atau sekadar hasil akhir?</span>
+        </label>
+
+        <label class="check-item">
+          <input type="checkbox" onchange="updateChecklist(this)">
+          <span><strong>Bukti:</strong> Sudahkah aku mengecek ulang nama tokoh, angka, tahun, atau kutipan ke sumber asli?</span>
+        </label>
+
+        <label class="check-item">
+          <input type="checkbox" onchange="updateChecklist(this)">
+          <span><strong>Suara:</strong> Sudahkah kalimatnya kubaca ulang dan terdengar seperti caraku sendiri menjelaskan?</span>
+        </label>
+      </div>
+
+      <div class="prompt-box">
+        <div class="prompt-top">
+          <span class="prompt-label">Contoh Prompt Uji Kritis</span>
+          <button class="copy-btn" onclick="copyPrompt(this)">Salin Prompt</button>
+        </div>
+        <p class="prompt-text">"Audit draf ini dan sebutkan 2 asumsi tersembunyi atau argumen terlemah yang perlu kuperkuat."</p>
+      </div>
+    </article>
+
+    <!-- Callout Kuis -->
+    <section class="callout">
+      <div>
+        <h2>Selesai baca semua materi?</h2>
+        <p>Sekarang waktunya uji insting literasi AI-mu lewat 5 soal studi kasus singkat lengkap dengan pembahasan langsung.</p>
+      </div>
+      <a href="kuis.html" class="btn-white">Mulai Kuis →</a>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Literaku — Baca, Jelajahi, Perluas Wawasan.</p>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+
+    // Reading progress bar
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      document.getElementById('progressBar').style.width = progress + '%';
+    });
+
+    // Copy prompt button
+    function copyPrompt(button) {
+      const text = button.closest('.prompt-box').querySelector('.prompt-text').innerText.replace(/^"|"$/g, '');
+      navigator.clipboard.writeText(text).then(() => {
+        const original = button.innerText;
+        button.innerText = 'Tersalin!';
+        setTimeout(() => {
+          button.innerText = original;
+        }, 1600);
+      });
+    }
+
+    // Interactive checklist
+    function updateChecklist(checkbox) {
+      const label = checkbox.closest('.check-item');
+      label.classList.toggle('checked', checkbox.checked);
+
+      const all = document.querySelectorAll('.check-item input');
+      const checkedCount = document.querySelectorAll('.check-item input:checked').length;
+      const status = document.getElementById('checkStatus');
+      status.innerText = `${checkedCount} / ${all.length} selesai`;
+    }
+  </script>
+</body>
+</html>

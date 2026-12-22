@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kuis Interaktif — Literaku</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #f5f7fb;
+      --bg-surface: #ffffff;
+      --bg-subtle: #edf2f9;
+      --text-primary: #141c2b;
+      --text-secondary: #53627a;
+      --accent-blue: #2563eb;
+      --accent-blue-soft: #e8f0fe;
+      --accent-blue-hover: #1d4ed8;
+      --accent-green: #059669;
+      --accent-green-soft: #ecfdf5;
+      --accent-red: #dc2626;
+      --accent-red-soft: #fef2f2;
+      --accent-amber: #d97706;
+      --accent-amber-soft: #fffbeb;
+      --border-light: rgba(20, 28, 43, 0.08);
+      --shadow-sm: 0 2px 10px rgba(20, 28, 43, 0.04);
+      --shadow-md: 0 12px 32px rgba(37, 99, 235, 0.09);
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-pill: 999px;
+      --transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Navigation */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(245, 247, 251, 0.86);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .nav-container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-dot {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+      display: grid;
+      place-items: center;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.95rem;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+      background: rgba(20, 28, 43, 0.05);
+    }
+
+    .nav-links a.active {
+      color: var(--accent-blue);
+      background: var(--accent-blue-soft);
+      font-weight: 600;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 6px 10px;
+      cursor: pointer;
+      color: var(--text-primary);
+      font-size: 1.1rem;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 760px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 48px 24px 72px;
+      flex: 1;
+    }
+
+    /* Header */
+    .page-head {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-blue-soft);
+      color: var(--accent-blue);
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .page-head h1 {
+      font-size: clamp(1.85rem, 3.8vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.18;
+      margin-bottom: 10px;
+    }
+
+    .page-head h1 span {
+      color: var(--accent-blue);
+    }
+
+    .page-head p {
+      color: var(--text-secondary);
+      font-size: 1rem;
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    /* Quiz Card */
+    .quiz-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      box-shadow: var(--shadow-md);
+      animation: fadeUp 0.35s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Intro Screen */
+    .intro-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 24px 0 28px;
+    }
+
+    .stat-box {
+      background: var(--bg-page);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 16px 12px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--accent-blue);
+      letter-spacing: -0.02em;
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    /* Top Status Bar during Quiz */
+    .quiz-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .q-counter {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .q-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent-blue);
+      background: var(--accent-blue-soft);
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+    }
+
+    .score-pill {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--accent-green);
+      background: var(--accent-green-soft);
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--bg-subtle);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+      margin-bottom: 26px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #3b82f6, #1d4ed8);
+      border-radius: var(--radius-pill);
+      transition: width 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    /* Question Text */
+    .question-text {
+      font-size: 1.24rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.45;
+      color: var(--text-primary);
+      margin-bottom: 22px;
+    }
+
+    /* Options */
+    .options-list {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--bg-page);
+      border: 1.5px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      cursor: pointer;
+      transition: var(--transition);
+      font-family: inherit;
+      font-size: 0.96rem;
+      color: var(--text-primary);
+      line-height: 1.5;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--accent-blue);
+      background: var(--accent-blue-soft);
+      transform: translateY(-1px);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .opt-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      display: grid;
+      place-items: center;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      flex-shrink: 0;
+      transition: var(--transition);
+    }
+
+    .option-btn:hover:not(:disabled) .opt-letter {
+      background: var(--accent-blue);
+      color: #ffffff;
+      border-color: var(--accent-blue);
+    }
+
+    .option-btn.correct {
+      background: var(--accent-green-soft);
+      border-color: var(--accent-green);
+      color: #065f46;
+    }
+
+    .option-btn.correct .opt-letter {
+      background: var(--accent-green);
+      color: #ffffff;
+      border-color: var(--accent-green);
+    }
+
+    .option-btn.wrong {
+      background: var(--accent-red-soft);
+      border-color: var(--accent-red);
+      color: #991b1b;
+    }
+
+    .option-btn.wrong .opt-letter {
+      background: var(--accent-red);
+      color: #ffffff;
+      border-color: var(--accent-red);
+    }
+
+    /* Feedback Box */
+    .feedback-box {
+      display: none;
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      margin-bottom: 22px;
+      font-size: 0.94rem;
+      line-height: 1.55;
+      animation: fadeUp 0.25s ease;
+    }
+
+    .feedback-box.show {
+      display: block;
+    }
+
+    .feedback-box.is-correct {
+      background: var(--accent-green-soft);
+      border: 1px solid rgba(5, 150, 105, 0.25);
+      color: #065f46;
+    }
+
+    .feedback-box.is-wrong {
+      background: var(--accent-red-soft);
+      border: 1px solid rgba(220, 38, 38, 0.25);
+      color: #991b1b;
+    }
+
+    .feedback-title {
+      font-weight: 700;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 26px;
+      border-radius: var(--radius-pill);
+      font-size: 0.96rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      transition: var(--transition);
+    }
+
+    .btn-primary {
+      background: var(--accent-blue);
+      color: #ffffff;
+      box-shadow: 0 8px 22px rgba(37, 99, 235, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-blue-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
+    .btn-secondary:hover {
+      background: #e2e8f0;
+    }
+
+    .actions-row {
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .actions-center {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Result Screen */
+    .result-head {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .score-circle {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 18px;
+      box-shadow: 0 14px 32px rgba(37, 99, 235, 0.28);
+    }
+
+    .score-circle span {
+      font-size: 2.2rem;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+    }
+
+    .result-head h2 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-bottom: 8px;
+    }
+
+    .result-head p {
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .review-list {
+      display: grid;
+      gap: 10px;
+      margin: 24px 0 28px;
+    }
+
+    .review-item {
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-light);
+      background: var(--bg-page);
+      font-size: 0.9rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .review-badge {
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+
+    .review-badge.ok {
+      background: var(--accent-green-soft);
+      color: var(--accent-green);
+    }
+
+    .review-badge.no {
+      background: var(--accent-red-soft);
+      color: var(--accent-red);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-light);
+      padding: 24px;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+    }
+
+    /* Hide helper */
+    .hidden {
+      display: none !important;
+    }
+
+    /* Responsive */
+    @media (max-width: 640px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--bg-surface);
+        flex-direction: column;
+        padding: 16px 24px 20px;
+        border-bottom: 1px solid var(--border-light);
+        box-shadow: var(--shadow-md);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links a {
+        width: 100%;
+        text-align: center;
+      }
+
+      .quiz-card {
+        padding: 24px 20px;
+      }
+
+      .intro-stats {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigasi Utama -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="brand">
+        <span class="brand-dot">L</span>
+        <span>Literaku</span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Buka menu">☰</button>
+
+      <nav>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="tentang.html">Tentang Kami</a></li>
+          <li><a href="materi.html">Materi Pembelajaran</a></li>
+          <li><a href="kuis.html" class="active">Kuis</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-head">
+      <div class="badge">Uji Pemahaman • Literasi AI</div>
+      <h1>Kuis <span>Literasi AI</span></h1>
+      <p>Pilih jawaban paling tepat dari 5 studi kasus singkat berikut. Pembahasan langsung muncul di setiap soal!</p>
+    </div>
+
+    <!-- Layar Awal -->
+    <section class="quiz-card" id="introScreen">
+      <h2 style="text-align:center; font-size:1.4rem; font-weight:800; letter-spacing:-0.02em;">Sudah siap uji instingmu?</h2>
+      <p style="text-align:center; color:var(--text-secondary); margin-top:8px;">
+        Santai saja—tidak ada batas waktu, fokusnya adalah memahami kapan AI membantu dan kapan kita harus berpikir sendiri.
+      </p>
+
+      <div class="intro-stats">
+        <div class="stat-box">
+          <div class="stat-num">5</div>
+          <div class="stat-label">Soal Studi Kasus</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">Langsung</div>
+          <div class="stat-label">Pembahasan Tiap Soal</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">± 3 Menit</div>
+          <div class="stat-label">Estimasi Waktu</div>
+        </div>
+      </div>
+
+      <div class="actions-center">
+        <button class="btn btn-primary" onclick="startQuiz()">Mulai Kuis Sekarang →</button>
+        <a href="materi.html" class="btn btn-secondary">Baca Materi Dulu</a>
+      </div>
+    </section>
+
+    <!-- Layar Pertanyaan -->
+    <section class="quiz-card hidden" id="quizScreen">
+      <div class="quiz-meta">
+        <span class="q-counter" id="qCounter">Soal 1 dari 5</span>
+        <span class="q-tag" id="qTag">Studi Kasus</span>
+        <span class="score-pill" id="liveScore">Skor: 0</span>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <h2 class="question-text" id="questionText"></h2>
+
+      <div class="options-list" id="optionsList"></div>
+
+      <div class="feedback-box" id="feedbackBox">
+        <span class="feedback-title" id="feedbackTitle"></span>
+        <span id="feedbackText"></span>
+      </div>
+
+      <div class="actions-row">
+        <button class="btn btn-primary hidden" id="nextBtn" onclick="nextQuestion()">Soal Berikutnya →</button>
+      </div>
+    </section>
+
+    <!-- Layar Hasil -->
+    <section class="quiz-card hidden" id="resultScreen">
+      <div class="result-head">
+        <div class="score-circle">
+          <span id="finalScore">0</span>
+        </div>
+        <h2 id="resultTitle">Kerja Bagus!</h2>
+        <p id="resultDesc"></p>
+      </div>
+
+      <div class="review-list" id="reviewList"></div>
+
+      <div class="actions-center">
+        <button class="btn btn-primary" onclick="startQuiz()">Ulangi Kuis</button>
+        <a href="materi.html" class="btn btn-secondary">Kembali ke Materi</a>
+        <a href="index.html" class="btn btn-secondary">Beranda</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Literaku — Baca, Jelajahi, Perluas Wawasan.</p>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+
+    // Bank Soal Kuis
+    const questions = [
+      {
+        tag: "Studi Kasus",
+        pertanyaan: "Kamu harus menulis esai refleksi tentang kegagalan pertama saat presentasi. Penggunaan AI paling tepat adalah...",
+        opsi: [
+          "Meminta AI menulis esai penuh lalu mengganti beberapa kata sinonim",
+          "Memakai AI untuk menyusun pertanyaan pemantik, lalu menulis cerita dan maknanya sendiri",
+          "Menyalin komentar netizen dari video lain sebagai penutup"
+        ],
+        jawabanBenar: 1,
+        pembahasan: "Refleksi bertumpu pada pengalaman dan makna personal. AI paling pas dipakai memancing pertanyaan, bukan menggantikan cerita aslimu."
+      },
+      {
+        tag: "Deteksi Jebakan",
+        pertanyaan: "AI memberikan ringkasan riset lengkap dengan nomor halaman dan kutipan yang terdengar meyakinkan. Langkah pertamamu?",
+        opsi: [
+          "Langsung memasukkan ke daftar pustaka karena formatnya rapi",
+          "Memeriksa ulang kutipan dan halaman ke sumber aslinya sebelum dipakai",
+          "Meminta AI bersumpah bahwa datanya 100% akurat"
+        ],
+        jawabanBenar: 1,
+        pembahasan: "AI bisa menghasilkan sitasi yang tampak sah tapi ternyata keliru (halusinasi). Verifikasi ke sumber asli selalu wajib."
+      },
+      {
+        tag: "Etika & Orisinalitas",
+        pertanyaan: "Apa risiko terbesar jika kamu menyerahkan ringkasan jurnal buatan AI tanpa membacanya tuntas?",
+        opsi: [
+          "File terlalu berat saat diunggah",
+          "Kesalahan konsep lolos dan kamu gagal menjelaskan isinya saat ditanya",
+          "Warna huruf berubah saat dicetak"
+        ],
+        jawabanBenar: 1,
+        pembahasan: "Melewatkan pembacaan kritis membuatmu kehilangan pemahaman inti sekaligus mewarisi bias atau salah tafsir dari AI."
+      },
+      {
+        tag: "Literasi Prompt",
+        pertanyaan: "Prompt mana yang paling membantu melatih berpikir kritis?",
+        opsi: [
+          "Setujui pendapatku bahwa media sosial selalu merusak generasi muda",
+          "Beri 2 argumen terkuat yang menentang posisiku agar aku bisa mengujinya",
+          "Buatkan jawaban paling pendek tanpa alasan"
+        ],
+        jawabanBenar: 1,
+        pembahasan: "Meminta argumen penentang membantu melawan bias validasi—kecenderungan AI yang sering mengiyakan sudut pandang awal pengguna."
+      },
+      {
+        tag: "Checklist 30 Detik",
+        pertanyaan: "Sebelum memublikasikan tulisan berbantuan AI, indikator paling jelas bahwa suaramu masih ada adalah...",
+        opsi: [
+          "Kalimatnya penuh istilah asing yang jarang dipakai",
+          "Struktur dan contohnya nyambung dengan cara kamu menjelaskan di kehidupan nyata",
+          "Panjangnya persis sama dengan draf pertama AI"
+        ],
+        jawabanBenar: 1,
+        pembahasan: "Konsistensi antara gaya bahasa tulisan dan cara kamu bernalar secara lisan menandakan tulisan itu benar-benar dikuasai."
+      }
+    ];
+
+    const letters = ["A", "B", "C"];
+    let currentIndex = 0;
+    let score = 0;
+    let userAnswers = [];
+
+    const introScreen = document.getElementById('introScreen');
+    const quizScreen = document.getElementById('quizScreen');
+    const resultScreen = document.getElementById('resultScreen');
+
+    function startQuiz() {
+      currentIndex = 0;
+      score = 0;
+      userAnswers = [];
+      introScreen.classList.add('hidden');
+      resultScreen.classList.add('hidden');
+      quizScreen.classList.remove('hidden');
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const q = questions[currentIndex];
+      document.getElementById('qCounter').innerText = `Soal ${currentIndex + 1} dari ${questions.length}`;
+      document.getElementById('qTag').innerText = q.tag;
+      document.getElementById('liveScore').innerText = `Skor: ${score}`;
+      document.getElementById('progressFill').style.width = `${(currentIndex / questions.length) * 100}%`;
+      document.getElementById('questionText').innerText = q.pertanyaan;
+
+      const optionsList = document.getElementById('optionsList');
+      optionsList.innerHTML = '';
+
+      q.opsi.forEach((teks, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.innerHTML = `<span class="opt-letter">${letters[idx]}</span><span>${teks}</span>`;
+        btn.onclick = () => selectOption(idx);
+        optionsList.appendChild(btn);
+      });
+
+      const feedbackBox = document.getElementById('feedbackBox');
+      feedbackBox.className = 'feedback-box';
+      document.getElementById('nextBtn').classList.add('hidden');
+    }
+
+    function selectOption(selectedIdx) {
+      const q = questions[currentIndex];
+      const buttons = document.querySelectorAll('.option-btn');
+      const isCorrect = selectedIdx === q.jawabanBenar;
+
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === q.jawabanBenar) {
+          btn.classList.add('correct');
+        } else if (idx === selectedIdx && !isCorrect) {
+          btn.classList.add('wrong');
+        }
+      });
+
+      if (isCorrect) {
+        score += 20;
+        document.getElementById('liveScore').innerText = `Skor: ${score}`;
+      }
+
+      userAnswers.push({
+        soal: currentIndex + 1,
+        pertanyaan: q.pertanyaan,
+        benar: isCorrect,
+        kunci: q.opsi[q.jawabanBenar]
+      });
+
+      const feedbackBox = document.getElementById('feedbackBox');
+      const feedbackTitle = document.getElementById('feedbackTitle');
+      const feedbackText = document.getElementById('feedbackText');
+
+      feedbackBox.classList.add('show', isCorrect ? 'is-correct' : 'is-wrong');
+      feedbackTitle.innerText = isCorrect ? 'Tepat sekali!' : 'Kurang tepat—ini alasannya:';
+      feedbackText.innerText = q.pembahasan;
+
+      const nextBtn = document.getElementById('nextBtn');
+      nextBtn.innerText = currentIndex === questions.length - 1 ? 'Lihat Hasil Akhir →' : 'Soal Berikutnya →';
+      nextBtn.classList.remove('hidden');
+
+      if (currentIndex === questions.length - 1) {
+        document.getElementById('progressFill').style.width = '100%';
+      }
+    }
+
+    function nextQuestion() {
+      currentIndex++;
+      if (currentIndex < questions.length) {
+        renderQuestion();
+      } else {
+        showResult();
+      }
+    }
+
+    function showResult() {
+      quizScreen.classList.add('hidden');
+      resultScreen.classList.remove('hidden');
+
+      document.getElementById('finalScore').innerText = score;
+      const title = document.getElementById('resultTitle');
+      const desc = document.getElementById('resultDesc');
+
+      if (score === 100) {
+        title.innerText = 'Sempurna! Insting Literasi AI-mu Tajam';
+        desc.innerText = 'Kamu paham betul batas sehat antara memanfaatkan AI sebagai asisten dan menjaga suara berpikirmu sendiri.';
+      } else if (score >= 60) {
+        title.innerText = 'Mantap! Dasar Literasi AI-mu Sudah Kuat';
+        desc.innerText = 'Sebagian besar studi kasus sudah tepat. Cek kembali ringkasan jawaban di bawah untuk menajamkan sisanya.';
+      } else {
+        title.innerText = 'Awal yang Bagus!';
+        desc.innerText = 'Tidak masalah—coba baca ulang materi singkatnya sebentar, lalu ulangi kuis ini untuk melihat peningkatannya.';
+      }
+
+      const reviewList = document.getElementById('reviewList');
+      reviewList.innerHTML = '';
+
+      userAnswers.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'review-item';
+        div.innerHTML = `
+          <span class="review-badge ${item.benar ? 'ok' : 'no'}">${item.benar ? 'Benar' : 'Cek'}</span>
+          <div>
+            <strong>Soal ${item.soal}:</strong> ${item.pertanyaan}
+            ${!item.benar ? `<div style="color:var(--text-secondary); margin-top:4px;">Jawaban tepat: <em>${item.kunci}</em></div>` : ''}
+          </div>
+        `;
+        reviewList.appendChild(div);
+      });
+    }
+  </script>
+</body>
+</html>
